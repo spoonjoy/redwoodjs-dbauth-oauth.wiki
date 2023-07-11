@@ -1,4 +1,3 @@
-#### Enabling Apple as an OAuth provider
 The first thing to know about Apple is that *they don't allow you to use Sign In with Apple on localhost, and require SSL*.
 Therefore, if you want to test this locally, you'll need to [alias your localhost URL](https://www.tothenew.com/blog/aliasing-localhost-url-in-mac-os/), and then [create an HTTPS cert for that domain](https://gist.github.com/cecilemuller/9492b848eb8fe46d462abeb26656c4f8). You can then configure your front end server to use this cert, and update your `redwood.toml`'s `host` parameter to your alias. If there is enough demand for a proper guide on doing this, I'll write something up - let me know :)
 
