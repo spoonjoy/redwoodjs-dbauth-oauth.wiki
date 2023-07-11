@@ -11,35 +11,35 @@ We'll also need to add all of the redirect URIs that we'll be using - Apple requ
 
 Let's get started!
 
-##### Prerequisites
+# Prerequisites
 1. Sign up for an Apple developer account.
 2. Sign in to the Apple Developer portal. 
 
 Then...
-##### Getting `APPLE_TEAM_ID`
+# Getting `APPLE_TEAM_ID`
 1. From the sidebar, click on **Certificates, Identifiers and Profiles**.
 2. Click **Identifiers**, and in the dropdown on the top right corner, make sure **App IDs** is selected. Then, click the **blue plus icon**, and select the **App IDs** option.
 3. Select the type **App**, and click **Continue**. Then, fill in a **description** ("My Redwood app", etc.) and **bundle ID** ("com.myapp", etc.)
 4. From the list of capabilities, make sure **Sign In with Apple** is checked. Hit **continue** to be taken to the confirmation screen.
 5. On the confirmation screen, you'll see your `App ID prefix` - **this is your `APPLE_TEAM_ID`**.
 
-##### Getting `APPLE_CLIENT_ID`
+# Getting `APPLE_CLIENT_ID`
 1. From the sidebar, click on **Certificates, Identifiers and Profiles**.
 2. Click **Identifiers**, and in the dropdown on the top right corner, make sure **Services IDs** is selected. Then, click the **blue plus icon**, and select the **Services IDs** option.
 3. Fill in a **description** ("My Redwood app service", etc.) and **Identifier** ("com.myapp.client", etc.). **This identifier is your `APPLE_CLIENT_ID`**.
 4. Hit **continue** to create your new Services ID.
 
-##### Getting `APPLE_KEY_ID`
+# Getting `APPLE_KEY_ID`
 1. From the sidebar, click on **Certificates, Identifiers and Profiles**.
 2. Choose **Keys**, and click the **blue plus icon**. Give your key a name ("Key for my Redwood app", etc.), and make sure **Sign In with Apple** is checked.
 3. Click **Configure**, and then in the **Primary App ID** dropdown, select the App ID that we created above when we were getting the `APPLE_TEAM_ID`. Hit **Save**.
 4. Hit **Continue** to proceed to the confirmation page. Verify once again that **Sign In with Apple** is checked, and click **Register**.
 5. You'll be taken to a page to **Download Your Key**. **Download the key**, and note the **Key ID - this is your `APPLE_KEY_ID`**.
 
-##### Getting `APPLE_PRIVATE_KEY`
+# Getting `APPLE_PRIVATE_KEY`
 1. In the previous step, you downloaded your private key. Open it in TextEdit, or the text editor of your choice. **The contents of this file are your `APPLE_PRIVATE_KEY`**.
 
-##### Adding Website URLs
+# Adding Website URLs
 1. Go back to the service you created above (at [this link](https://developer.apple.com/account/resources/identifiers/serviceId)).
 2. Hit **Configure** next to **Sign In with Apple**. Click the **blue plus icon** next to **Website URLs**, and add the following:
   - Under **Domains and Subdomains**, enter your website's domain name ("myapp.com", etc.).
@@ -48,7 +48,7 @@ Then...
     - {your API url}/auth/oauth?method=loginWithApple
     - {your API url}/auth/oauth?method=linkAppleAccount
 
-##### Using the Apple environment variables
+# Using the Apple environment variables
 Go ahead and add the four environment variables that you just collected to your environment. You'll do this in your `.env` file while working locally, and in your deployment settings for your hosting provider in production.
 
 *Make sure* that you paste the `APPLE_PRIVATE_KEY` exactly as it is in that file, line breaks and everything. For example, in your `.env`, it'll look something like this:
@@ -63,7 +63,7 @@ asdfjalsdj
 
 You'll also need to update `redwood.toml`'s `includeEnvironmentVariables` parameter to include your `APPLE_CLIENT_ID`, otherwise it won't be available to your client, and your client won't be able to kick off the OAuth flow.
 
-##### Enable Apple as a provider
+# Enable Apple as a provider
 Now, you can finally enable Apple as an OAuth provider!
 
 Go to `web/src/auth.ts`, and make the following change:
