@@ -12,9 +12,9 @@ We'll also need to add all of the redirect URIs that we'll be using - Apple requ
 Let's get started!
 
 # Prerequisites
-1. [Create an Apple ID](https://appleid.apple.com/account).
-2. [Sign up for an Apple developer account](https://developer.apple.com/enroll/).
-3. Sign in to the Apple Developer portal. 
+1. [Create an Apple ID](https://appleid.apple.com/account)
+2. [Sign up for an Apple developer account](https://developer.apple.com/enroll/)
+3. Sign in to the Apple Developer portal
 
 Then...
 # Getting `APPLE_TEAM_ID`
