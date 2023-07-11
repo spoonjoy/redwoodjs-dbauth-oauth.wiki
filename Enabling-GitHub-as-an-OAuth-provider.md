@@ -15,8 +15,8 @@ For GitHub, we need to collect the following two environment variables:
 4. Click **Register application**. On the next page, you'll see your **Client ID** - this is your `GITHUB_CLIENT_ID`.
 5. Click **Generate a new client secret**. Once that's created, be sure to immediately save it as GitHub won't show it to you again - this is your `GITHUB_CLIENT_SECRET`.
 
-# Using the Apple environment variables
-Go ahead and add the four environment variables that you just collected to your environment. You'll do this in your `.env` file while working locally, and in your deployment settings for your hosting provider in production.
+# Using the GitHub environment variables
+Go ahead and add the two environment variables that you just collected to your environment. You'll do this in your `.env` file while working locally, and in your deployment settings for your hosting provider in production.
 
 You'll also need to update `redwood.toml`'s `includeEnvironmentVariables` parameter to include your `GITHUB_CLIENT_ID`, otherwise it won't be available to your client, and your client won't be able to kick off the OAuth flow.
 
