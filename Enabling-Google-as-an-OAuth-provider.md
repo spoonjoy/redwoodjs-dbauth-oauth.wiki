@@ -16,4 +16,31 @@ For Google, we need to collect the following two environment variables:
     - {your API url}/auth/oauth?method=signupWithGoogle
     - {your API url}/auth/oauth?method=loginWithGoogle
     - {your API url}/auth/oauth?method=linkGoogleAccount
-7. Now, in the left navigation bar, select **OAuth consent screen**. Here's where you'll actually enable your Sign in with Google page. Add yourself as a test user, and hit **PUBLISH APP** when you're ready to go live - note that they generally have requirements for you to do this, and they'll show you what those are once you hit that button.
+7. Now, in the left navigation bar, select **OAuth consent screen**. Here's where you'll actually enable your Sign in with Google page. Add yourself as a test user, and hit **PUBLISH APP** when you're ready to go live - note that they generally have verification requirements for you to do this, and they'll show you what those are once you hit that button.
+
+# Using the Google environment variables
+Go ahead and add the two environment variables that you just collected to your environment. You'll do this in your `.env` file while working locally, and in your deployment settings for your hosting provider in production.
+
+You'll also need to update `redwood.toml`'s `includeEnvironmentVariables` parameter to include your `GOOGLE_CLIENT_ID`, otherwise it won't be available to your client, and your client won't be able to kick off the OAuth flow.
+
+# Enable Google as a provider
+Now, you can finally enable Google as an OAuth provider!
+
+Go to `web/src/auth.ts`, and make the following change:
+```diff
+ const oAuthClient = createOAuthClient({
+   enabledProviders: {
++    google: true
+   },
+ })
+```
+
+Then, go to `api/src/functions/auth.ts`, and make the following change:
+```diff
+  const oAuthHandler = new OAuthHandler(event, context, authHandler, {
+    oAuthModelAccessor: 'oAuth',
+    enabledProviders: {
++     google: true,
+    },
+  })
+```
