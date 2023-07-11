@@ -3,7 +3,7 @@ For GitHub, we need to collect the following two environment variables:
 - `GITHUB_CLIENT_SECRET`
 
 # Prerequisites
-1. Create a GitHub account
+1. [Create a GitHub account](https://github.com/signup)
 2. Sign in to your GitHub account
 
 # Creating a GitHub OAuth App
