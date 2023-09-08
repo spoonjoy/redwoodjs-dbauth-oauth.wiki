@@ -1,5 +1,5 @@
 The first thing to know about Apple is that *they don't allow you to use Sign In with Apple on localhost, and require SSL*.
-Therefore, if you want to test this locally, you'll need to [alias your localhost URL](https://www.tothenew.com/blog/aliasing-localhost-url-in-mac-os/), and then [create an HTTPS cert for that domain](https://gist.github.com/cecilemuller/9492b848eb8fe46d462abeb26656c4f8). You can then configure your front end server to use this cert, and update your `redwood.toml`'s `host` parameter to your alias. If there is enough demand for a proper guide on doing this, I'll write something up - let me know :)
+Therefore, if you want to test this locally, you'll need to [alias your localhost URL](https://www.tothenew.com/blog/aliasing-localhost-url-in-mac-os/), and then [create an HTTPS cert for that domain](https://gist.github.com/cecilemuller/9492b848eb8fe46d462abeb26656c4f8). You can then configure your front end server to use this cert, and update your `redwood.toml`'s `host` parameter to your alias. If there is demand for RedwoodJS specific guide on doing this, I'll write something up - let me know :)
 
 For Apple, we need to collect the following four environment variables:
 - `APPLE_TEAM_ID`
@@ -18,7 +18,7 @@ Let's get started!
 
 Then...
 # Getting `APPLE_TEAM_ID`
-1. From the sidebar, click on **Certificates, Identifiers and Profiles**.
+1. From the sidebar, click on [**Certificates, Identifiers and Profiles**](https://developer.apple.com/account/resources/certificates/list).
 2. Click **Identifiers**, and in the dropdown on the top right corner, make sure **App IDs** is selected. Then, click the **blue plus icon**, and select the **App IDs** option.
 3. Select the type **App**, and click **Continue**. Then, fill in a **description** ("My Redwood app", etc.) and **bundle ID** ("com.myapp", etc.)
 4. From the list of capabilities, make sure **Sign In with Apple** is checked. Hit **continue** to be taken to the confirmation screen.
