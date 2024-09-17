@@ -86,41 +86,8 @@ Then, go to `api/src/functions/auth.ts`, and make the following change:
   })
 ```
 
-Additionally, because by default dbAuth is not equipped to handle event bodies in all formats, so your auth function will fail when using Apple unless you make the additional following change to `api/src/functions/auth.ts`:
-```diff
- import { db } from 'src/lib/db'
- 
-+// sometimes body is an empty string, sometimes it's a JSON string, sometimes it's query string params for some reason
-+export const parseEventBodyAsString = (event: APIGatewayProxyEvent) => {
-+  if (!event.body) {
-+    return null
-+  }
-+
-+  let body = ''
-+
-+  if (event.isBase64Encoded) {
-+    body = Buffer.from(event.body, 'base64').toString('utf-8')
-+  } else {
-+    body = event.body
-+  }
-+
-+  // Check if the body is already valid JSON
-+  try {
-+    JSON.parse(body)
-+    return body
-+  } catch (error) {
-+    // If it's not valid JSON, try parsing as query string and convert to JSON string
-+    const searchParams = new URLSearchParams(body)
-+    const result = Object.fromEntries(searchParams)
-+
-+    return JSON.stringify(result)
-+  }
-+}
-+
- export const handler = async (
-   event: APIGatewayProxyEvent,
-   context: Context
- ) => {
-+  event.body = parseEventBodyAsString(event)
-   const forgotPasswordOptions: DbAuthHandlerOptions['forgotPassword'] = {
+Additionally, you may need to update your [cookie config](https://docs.redwoodjs.com/docs/8.0/auth/dbauth/#cookie-config). Because Apple handles its redirect via `form_post`, if you want your cookie to come along for the ride (so that the server knows that your user is logged in), your cookie settings need to be as follows :
+```
+SameSite: 'None',
+Secure: true,
 ```
